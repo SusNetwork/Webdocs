@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SusNetwork — Documentation</title>
+<link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/351146476?s=200&v=4">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#particles{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.32;box-shadow:0 0 7px rgba(255,255,255,.45);animation:moveParticle linear infinite}
+@keyframes moveParticle{
+  0%{transform:translateX(-12vw);opacity:0}
+  8%{opacity:.32}
+  92%{opacity:.32}
+  100%{transform:translateX(112vw);opacity:0}
+}
+
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080d16;color:#e8eef7;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,calc(100% - 40px));margin:auto}
+nav{height:72px;border-bottom:1px solid #172131;background:#080d16;display:flex;align-items:center}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:min(1100px,calc(100% - 40px));margin:auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.docs-link{color:#aeb9c9;font-size:14px;transition:.2s}
+.docs-link:hover{color:#fff}
+.btn{padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;border:1px solid #25364e;color:#dce6f4;transition:.2s}
+.btn:hover{border-color:#527fbd;color:#fff}
+.btn.primary{background:#527fbd;border-color:#527fbd;color:#fff}
+.btn.primary:hover{background:#6a92cc;border-color:#6a92cc}
+.hero{padding:110px 0 85px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#7f9bc2;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#5c8bd8}
+h1{font-size:clamp(44px,8vw,78px);line-height:.98;letter-spacing:-.055em;color:#fff;margin-bottom:25px}
+.hero p{font-size:18px;color:#9eabbc;max-width:650px}
+.cta{margin-top:38px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta .btn.big{padding:12px 24px;font-size:15px;border-radius:10px}
+.cta .btn.big .arrow{display:inline-block;margin-left:6px;transition:transform .2s}
+.cta .btn.big:hover .arrow{transform:translateX(4px)}
+.cta .hint{color:#68788f;font-size:13px}
+footer{border-top:1px solid #172131;padding:27px 0;color:#65748a;font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer-links{display:flex;align-items:center;gap:16px}
+.footer-links a{color:#8998ab;transition:.2s}
+.footer-links a:hover{color:#fff}
+.disclaimer{width:100%;margin-top:18px;padding-top:16px;border-top:1px solid #172131;color:#56657a;font-size:12px;line-height:1.5}
+@media(max-width:650px){
+.container,.nav-inner{width:min(100% - 28px,1100px)}
+.nav-actions{gap:12px}
+.btn{padding:7px 12px;font-size:13px}
+.hero{padding:75px 0 65px}
+h1{font-size:51px}
+.footer-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="https://avatars.githubusercontent.com/u/351146476?s=200&v=4" alt="SusNetwork logo">
+      <span>SusNetwork</span>
+    </a>
+    <div class="nav-actions">
+      <a class="docs-link" href="https://susnetwork.isroot.in">Main site</a>
+      <a class="btn primary" data-dynamic-link="/what-is-susnetwork">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span> Documentation · SusNetwork</div>
+    <h1>Docs</h1>
+    <p>Everything you need to know about SusNetwork — what it is, how its policies work, BepInEx modding, Android mods and more.</p>
+
+    <div class="cta">
+      <a class="btn primary big" data-dynamic-link="/what-is-susnetwork">Get started <span class="arrow">→</span></a>
+      <span class="hint">Start with what SusNetwork is.</span>
+    </div>
+  </header>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>SusNetwork</span>
+    <div class="footer-links">
+      <a href="https://susnetwork.isroot.in">Main site</a>
+      <a href="https://susnetwork.isroot.in/legal-notice">Legal Notice</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="disclaimer">SusNetwork is not affiliated with Innersloth LLC or the Among Us franchise. Among Us and all related elements belong to their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+const origin = window.location.origin; 
+
+document.querySelectorAll("[data-dynamic-link]").forEach(el => {
+  el.setAttribute("href", origin + el.dataset.dynamicLink);
+});
+
+const particles = document.getElementById("particles");
+const count = 70;
+
+for (let i = 0; i < count; i++) {
+  const dot = document.createElement("span");
+  dot.className = "particle";
+  dot.style.top = `${Math.random() * 100}vh`;
+  dot.style.left = `${-10 - Math.random() * 20}vw`;
+  dot.style.animationDuration = `${12 + Math.random() * 22}s`;
+  dot.style.animationDelay = `${-Math.random() * 30}s`;
+  dot.style.opacity = `${0.15 + Math.random() * 0.25}`;
+  particles.appendChild(dot);
+}
+</script>
+</body>
+</html>
